@@ -1,0 +1,116 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="bridge_inspection">
+    
+    <!-- ================= 基础环境 ================= -->
+    
+    <!-- 全局光源 -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    
+    <!-- 地面平面 -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    
+    <!-- 沥青路面（可选，如果不需要可注释掉） -->
+    <include>
+      <uri>model://asphalt_plane</uri>
+    </include>
+
+    <!-- ================= 环境插件：风力 ================= -->
+    <plugin name='wind_plugin' filename='libgazebo_wind_plugin.so'>
+      <frameId>base_link</frameId>
+      <robotNamespace/>
+      <windVelocityMean>4.0</windVelocityMean>
+      <windVelocityMax>20.0</windVelocityMax>
+      <windVelocityVariance>0</windVelocityVariance>
+      <windDirectionMean>0 1 0</windDirectionMean>
+      <windDirectionVariance>0</windDirectionVariance>
+      <windGustStart>0</windGustStart>
+      <windGustDuration>0</windGustDuration>
+      <windGustVelocityMean>0</windGustVelocityMean>
+      <windGustVelocityMax>20.0</windGustVelocityMax>
+      <windGustVelocityVariance>0</windGustVelocityVariance>
+      <windGustDirectionMean>1 0 0</windGustDirectionMean>
+      <windGustDirectionVariance>0</windGustDirectionVariance>
+      <windPubTopic>world_wind</windPubTopic>
+    </plugin>     
+
+    <!-- ================= 物理引擎配置 ================= -->
+    <physics name='default_physics' default='0' type='ode'>
+      <gravity>0 0 -9.8066</gravity>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>10</iters>
+          <sor>1.3</sor>
+          <use_dynamic_moi_rescaling>0</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>100</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <magnetic_field>6.0e-6 2.3e-5 -4.2e-5</magnetic_field>
+    </physics>
+
+
+    <!-- ================= 新增：桥梁模型 ================= -->
+    <!-- 
+      使用前请确保：
+      1. bridge_model 文件夹已放入 ~/.gazebo/models/ 或其他 GAZEBO_MODEL_PATH 路径
+      2. bridge_model/model.config 中的 <name> 标签值为 "bridge_model"
+    -->
+    <model name="bridge_structure">
+      <!-- 静态模型：不参与物理计算，节省资源 -->
+      <static>true</static>
+      
+      <!-- 
+        位置姿态: x y z  roll pitch yaw (单位: 米/弧度)
+        - 如果桥梁导入后在地下，增大 z 值（如 5.0）
+        - 如果桥梁方向不对，调整 roll/pitch/yaw
+      -->
+      <pose>0 0 9 0 0 0</pose>
+      
+      <!-- 引用模型包，名称需与 model.config 中的 <name> 一致 -->
+      <include>
+        <uri>model://bridge_model</uri>
+      </include>
+    </model>
+    <!-- ================= 桥梁模型结束 ================= -->
+
+
+    <!-- ================= 可选：添加参考标记（方便定位） ================= -->
+    <!-- 在桥梁附近添加一个可视化标记，帮助确认坐标原点 -->
+    <!--
+    <model name="origin_marker">
+      <static>true</static>
+      <pose>0 0 0.1 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.1</radius>
+              <length>0.2</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Red</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    -->
+
+  </world>
+</sdf>

@@ -1,0 +1,13 @@
+ros_ws/build/
+ros_ws/devel/
+ros_ws/install/
+*.bag
+logs/
+*.log
+__pycache__/
+*.pyc
+.vscode/
+*.o
+*.so
+*.a
+.DS_Store

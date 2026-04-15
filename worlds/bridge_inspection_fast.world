@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="bridge_inspection_fast">
+
+    <!-- Minimal environment for control and planning experiments. -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- A lighter physics setup helps recover real-time factor in heavy scenes. -->
+    <physics name='fast_physics' default='1' type='ode'>
+      <gravity>0 0 -9.8066</gravity>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>8</iters>
+          <sor>1.3</sor>
+          <use_dynamic_moi_rescaling>0</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>50</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <magnetic_field>6.0e-6 2.3e-5 -4.2e-5</magnetic_field>
+    </physics>
+
+    <!-- The bridge keeps the detailed visual mesh, but collision is simplified
+         in models/bridge_model/model.sdf for faster simulation. -->
+    <model name="bridge_structure">
+      <static>true</static>
+      <pose>0 0 9 0 0 0</pose>
+      <include>
+        <uri>model://bridge_model</uri>
+      </include>
+    </model>
+
+  </world>
+</sdf>

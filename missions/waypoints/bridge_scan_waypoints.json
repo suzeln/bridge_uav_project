@@ -1,0 +1,39 @@
+{
+  "config": "/home/su/bridge_uav_project/missions/scan_patterns/bridge_scan_config.yaml",
+  "bridge": {
+    "center_x": 0.0,
+    "center_y": 0.0,
+    "center_z": 9.0,
+    "length": 40.0,
+    "width": 8.0,
+    "height": 12.0
+  },
+  "scan": {
+    "offset_y": 12.0,
+    "lower_margin_z": 1.0,
+    "upper_margin_z": 2.0,
+    "layer_count": 3,
+    "waypoint_spacing_x": 5.0,
+    "entry_margin_x": 5.0,
+    "exit_margin_x": 5.0,
+    "include_left_side": true,
+    "include_right_side": true,
+    "include_top": false,
+    "speed_mps": 2.0,
+    "yaw_mode": "face_bridge"
+  },
+  "waypoint_count": 66,
+  "segments": [
+    "left_side",
+    "right_side"
+  ],
+  "z_values": [
+    4.0,
+    10.5,
+    17.0
+  ],
+  "x_range": [
+    -25.0,
+    25.0
+  ]
+}
