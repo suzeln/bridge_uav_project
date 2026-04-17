@@ -4,36 +4,53 @@
     "center_x": 0.0,
     "center_y": 0.0,
     "center_z": 9.0,
-    "length": 40.0,
-    "width": 8.0,
+    "length": 58.0,
+    "width": 16.0,
     "height": 12.0
   },
   "scan": {
-    "offset_y": 12.0,
+    "scan_mode": "left_side_bridge_profile",
+    "side_clearance_y": 1.5,
+    "deck_edge_inset_y": 0.8,
     "lower_margin_z": 1.0,
     "upper_margin_z": 2.0,
-    "layer_count": 3,
+    "approach_z": 0.8,
+    "side_scan_z_lower": -1.6,
+    "side_scan_z_upper": -0.6,
+    "exit_z": 0.6,
+    "side_z_min": -1.6,
+    "side_z_max": -0.6,
+    "layer_count": 2,
     "waypoint_spacing_x": 5.0,
-    "entry_margin_x": 5.0,
-    "exit_margin_x": 5.0,
+    "entry_margin_x": 1.0,
+    "exit_margin_x": 1.0,
     "include_left_side": true,
-    "include_right_side": true,
+    "include_right_side": false,
     "include_top": false,
-    "speed_mps": 2.0,
+    "speed_mps": 0.8,
     "yaw_mode": "face_bridge"
   },
-  "waypoint_count": 66,
+  "waypoint_count": 24,
   "segments": [
-    "left_side",
-    "right_side"
+    "left_descend",
+    "left_edge_approach",
+    "left_exit_climb",
+    "left_exit_edge",
+    "left_outer_approach",
+    "left_side_lower",
+    "left_side_upper"
   ],
   "z_values": [
-    4.0,
-    10.5,
-    17.0
+    -1.6,
+    -0.6
   ],
   "x_range": [
-    -25.0,
-    25.0
-  ]
+    -30.0,
+    30.0
+  ],
+  "track_y": {
+    "left": 9.5,
+    "right": null
+  },
+  "scan_mode": "left_side_bridge_profile"
 }

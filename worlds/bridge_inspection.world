@@ -77,7 +77,7 @@
         - 如果桥梁导入后在地下，增大 z 值（如 5.0）
         - 如果桥梁方向不对，调整 roll/pitch/yaw
       -->
-      <pose>0 0 9 0 0 0</pose>
+      <pose>0 0 9 0 0 -2.61799387799</pose>
       
       <!-- 引用模型包，名称需与 model.config 中的 <name> 一致 -->
       <include>

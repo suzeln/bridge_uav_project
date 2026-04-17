@@ -4,22 +4,33 @@ bridge:
   center_x: 0.0
   center_y: 0.0
   center_z: 9.0
-  length: 40.0
-  width: 8.0
+  length: 58.0
+  width: 16.0
   height: 12.0
 
 scan:
-  offset_y: 12.0
+  scan_mode: left_side_bridge_profile
+  side_clearance_y: 1.5
+  deck_edge_inset_y: 0.8
   lower_margin_z: 1.0
   upper_margin_z: 2.0
-  layer_count: 3
+  # These bridge-side scan heights are expressed in the MAVROS local frame,
+  # not in Gazebo world height. Around z ~= 0 is close to the bridge deck, and
+  # negative z values move the UAV below the deck edge to observe the bridge side.
+  approach_z: 0.8
+  side_scan_z_lower: -6.0
+  side_scan_z_upper: -4.5
+  exit_z: 0.6
+  side_z_min: -6.0
+  side_z_max: -4.5
+  layer_count: 2
   waypoint_spacing_x: 5.0
-  entry_margin_x: 5.0
-  exit_margin_x: 5.0
+  entry_margin_x: 1.0
+  exit_margin_x: 1.0
   include_left_side: true
-  include_right_side: true
+  include_right_side: false
   include_top: false
-  speed_mps: 2.0
+  speed_mps: 0.8
   yaw_mode: face_bridge
 
 output:

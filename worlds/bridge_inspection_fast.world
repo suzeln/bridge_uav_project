@@ -38,7 +38,7 @@
          in models/bridge_model/model.sdf for faster simulation. -->
     <model name="bridge_structure">
       <static>true</static>
-      <pose>0 0 9 0 0 0</pose>
+      <pose>0 0 9 0 0 -2.61799387799</pose>
       <include>
         <uri>model://bridge_model</uri>
       </include>

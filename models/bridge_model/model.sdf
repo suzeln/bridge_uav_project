@@ -12,15 +12,18 @@
           <iyz>0</iyz>
           <izz>0.166667</izz>
         </inertia>
-        <pose>0 0 0 0 -0 0</pose>
+        <pose>0 0 0 0 0 0</pose>
       </inertial>
-      <pose>0 0 0 0 -0 0</pose>
+      <pose>0 0 0 0 0 0</pose>
       <gravity>1</gravity>
       <self_collide>0</self_collide>
       <kinematic>0</kinematic>
       <enable_wind>0</enable_wind>
+
       <visual name='visual'>
-        <pose>0 0 0 0 -0 0</pose>
+        <!-- Keep the visible bridge mesh as the original model used in the
+             project workspace. -->
+        <pose>0 0 0 0 0 0</pose>
         <geometry>
           <mesh>
             <uri>model://bridge_model/meshes/bridge.stl</uri>
@@ -44,17 +47,19 @@
         <transparency>0</transparency>
         <cast_shadows>1</cast_shadows>
       </visual>
-      <!-- Use a lightweight collision proxy instead of the full STL mesh.
-           The visual mesh keeps the bridge realistic, while the physics engine
-           only needs a few primitive shapes for fast contact checking. -->
-      <collision name='deck_collision'>
+
+      <collision name='collision_mesh_30000'>
+        <!-- Use the decimated 30000-face collision mesh generated in MeshLab.
+             Matching the yaw with the visible bridge keeps the scan planner,
+             visible model, and collision geometry aligned for testing. -->
         <laser_retro>0</laser_retro>
         <max_contacts>10</max_contacts>
-        <pose>0 0 -0.2 0 0 0</pose>
+        <pose>0 0 0 0 0 0</pose>
         <geometry>
-          <box>
-            <size>58 16 1.2</size>
-          </box>
+          <mesh>
+            <uri>/home/su/bridge_collision_30000.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
         </geometry>
         <surface>
           <friction>
@@ -101,91 +106,6 @@
             </bullet>
           </contact>
         </surface>
-      </collision>
-
-      <!-- Add lightweight side rails so the simulated lidar still sees stable
-           vertical features while the UAV is on or above the bridge deck. -->
-      <collision name='west_rail_collision'>
-        <laser_retro>0</laser_retro>
-        <max_contacts>10</max_contacts>
-        <pose>0 -7.4 0.7 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>58 0.25 1.6</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <collision name='east_rail_collision'>
-        <laser_retro>0</laser_retro>
-        <max_contacts>10</max_contacts>
-        <pose>0 7.4 0.7 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>58 0.25 1.6</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <!-- Add coarse side girders below the deck to improve observability when
-           the UAV rises above the bridge and scans downward. -->
-      <collision name='west_girder_collision'>
-        <laser_retro>0</laser_retro>
-        <max_contacts>10</max_contacts>
-        <pose>0 -5.5 -1.2 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>58 0.6 2.4</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <collision name='east_girder_collision'>
-        <laser_retro>0</laser_retro>
-        <max_contacts>10</max_contacts>
-        <pose>0 5.5 -1.2 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>58 0.6 2.4</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <!-- Approximate the near abutment with a single box. -->
-      <collision name='south_abutment_collision'>
-        <laser_retro>0</laser_retro>
-        <max_contacts>10</max_contacts>
-        <pose>0 -22 -3.5 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>24 10 8</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <!-- Approximate the far abutment with another box. -->
-      <collision name='north_abutment_collision'>
-        <laser_retro>0</laser_retro>
-        <max_contacts>10</max_contacts>
-        <pose>0 22 -3.5 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>24 10 8</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <!-- Keep one coarse support column for underside interaction tests. -->
-      <collision name='center_pier_collision'>
-        <laser_retro>0</laser_retro>
-        <max_contacts>10</max_contacts>
-        <pose>18 0 -6.0 0 0 0</pose>
-        <geometry>
-          <cylinder>
-            <radius>2.2</radius>
-            <length>12.0</length>
-          </cylinder>
-        </geometry>
       </collision>
     </link>
     <static>1</static>

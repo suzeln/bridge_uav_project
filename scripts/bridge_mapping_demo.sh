@@ -8,7 +8,7 @@ CATKIN_WS="${CATKIN_WS:-$HOME/catkin_ws}"
 MID360_SCRIPT_DIR="${MID360_SCRIPT_DIR:-$CATKIN_WS/src/Mid360_imu_sim/script}"
 FAST_LIO_DIR="${FAST_LIO_DIR:-$HOME/fast_lio}"
 
-OFFBOARD_CMD="/usr/bin/python3 $PROJECT_ROOT/scripts/offboard_follow_csv.py --auto-arm --use-bridge-takeoff --takeoff-z 13.0 --land-on-bridge --landing-x 0.0 --landing-y 0.0 --landing-z 10.5 --max-waypoints 5 --cruise-speed 0.8 --acceptance-radius 1.0"
+OFFBOARD_CMD="/usr/bin/python3 $PROJECT_ROOT/scripts/offboard_follow_csv.py --auto-arm --use-bridge-takeoff --takeoff-z 0.8 --land-on-bridge --landing-x 0.0 --landing-y 0.0 --landing-z 0.0 --max-waypoints 10 --cruise-speed 0.5 --acceptance-radius 0.8"
 
 print_help() {
   cat <<EOF
@@ -38,8 +38,8 @@ run_plan() {
   echo "Generating bridge scan waypoints..."
   /usr/bin/python3 "$PROJECT_ROOT/scripts/generate_scan_pattern.py"
   echo
-  echo "Previewing the first 5 waypoints for the mapping demo..."
-  /usr/bin/python3 "$PROJECT_ROOT/scripts/offboard_follow_csv.py" --preview-only --max-waypoints 5
+  echo "Previewing the first 10 waypoints for the left-side bridge profile demo..."
+  /usr/bin/python3 "$PROJECT_ROOT/scripts/offboard_follow_csv.py" --preview-only --max-waypoints 10
 }
 
 run_build_fastlio() {
@@ -64,7 +64,7 @@ run_mapping() {
 }
 
 run_flight() {
-  echo "Starting 5-waypoint offboard bridge scan demo..."
+  echo "Starting 10-waypoint offboard bridge-side scan demo..."
   exec bash -lc "$OFFBOARD_CMD"
 }
 
@@ -94,8 +94,9 @@ Suggested validation after each stage:
   4. rostopic echo /livox/imu -n 1
   5. Check Fast-LIO2 map growth in RViz
 
-The offboard demo currently runs 5 waypoints, takes off from the bridge deck,
-and returns to the bridge deck landing point at the end.
+The offboard demo currently runs 10 waypoints from the dedicated left-side
+bridge profile, dips below the deck edge to observe the bridge side, and then
+returns to the bridge deck landing point at the end.
 EOF
 }
 

@@ -750,3 +750,181 @@ By the end of the day, the project had advanced to this state:
 This is a meaningful milestone because the project is no longer blocked by
 basic environment setup. The main challenge has now shifted to SLAM quality and
 bridge-scene observability, which is a much more research-relevant stage.
+
+## Session Extension: 2026-04-17 Bridge Alignment and Side-Scan Refinement
+
+Work on 2026-04-17 focused on aligning the bridge model with the world frame,
+rebuilding the side-scan route so it followed the visible bridge structure more
+closely, and testing a lower-detail collision mesh for reconstruction-oriented
+simulation.
+
+## Main Changes Made on 2026-04-17
+
+### 1. Bridge orientation was iteratively corrected in the world files
+
+The bridge was repeatedly rotated in the world frame based on Gazebo
+observation until its visible pose matched the intended scan frame more
+closely.
+
+Updated files:
+
+- `worlds/bridge_inspection_fast.world`
+- `worlds/bridge_inspection.world`
+
+The world-level yaw was used as the primary orientation control so the bridge
+could be aligned against the global coordinate frame during scan debugging.
+
+### 2. The bridge visual mesh and collision strategy were separated
+
+The bridge model was reworked so:
+
+- the visible bridge still comes from the original bridge mesh
+- collision could be switched independently for testing
+
+The original hand-built box and cylinder collision proxy was first used for
+debugging, and later replaced with a decimated collision mesh:
+
+- `/home/su/bridge_collision_30000.stl`
+
+This allowed a reconstruction-oriented collision test while keeping the visible
+bridge model unchanged.
+
+Updated file:
+
+- `models/bridge_model/model.sdf`
+
+### 3. Collision debug visuals were added temporarily
+
+To understand the difference between the simplified collision proxy and the real
+bridge mesh, a set of semi-transparent debug visuals was added to the model.
+
+These debug visuals made it easier to inspect:
+
+- deck proxy
+- rail proxy
+- girder proxy
+- abutment proxy
+- pier proxy
+
+This helped reveal that the collision approximation differed significantly from
+the visible bridge geometry and could distort the meaning of lidar-based
+reconstruction experiments.
+
+### 4. A dedicated left-side bridge scan profile was introduced
+
+The scan planner was no longer limited to a simple deck-edge pass. A dedicated
+left-side profile route was created so the UAV could:
+
+- approach the left bridge edge
+- move outside the left side of the bridge
+- descend below the deck edge
+- scan along the left bridge side
+- climb back toward the bridge edge
+- later return to the bridge deck through the landing logic
+
+Updated files:
+
+- `scripts/generate_scan_pattern.py`
+- `missions/scan_patterns/bridge_scan_config.yaml`
+
+### 5. The side-scan direction and yaw logic were corrected
+
+The side-scan route was adjusted so:
+
+- the scan path moves along the positive `x` direction during the first pass
+- the UAV yaw faces `-y` on the left side
+
+This was done because the previous behavior caused:
+
+- scan progression in the wrong `x` direction
+- UAV heading away from the bridge instead of toward it
+
+### 6. The side-scan height was lowered significantly
+
+Based on experimental feedback, the left-side scan was moved much lower so the
+UAV would observe the bridge side rather than only the upper deck region.
+
+Updated values included:
+
+- `side_scan_z_lower: -6.0`
+- `side_scan_z_upper: -4.5`
+
+This change was intended to improve side-view observability and reduce the
+mapping drift caused by scanning above the bridge with too few useful features.
+
+## Key Findings from the 2026-04-17 Tests
+
+### 1. Waypoint generation updates were working
+
+Previewed waypoints showed:
+
+- correct `yaw` near `-1.571`
+- scan progression toward positive `x`
+- bridge-side route stages such as:
+  - `left_edge_approach`
+  - `left_outer_approach`
+  - `left_descend`
+  - `left_side_lower`
+
+This confirmed that the route generator had moved beyond the old bridge-top
+sampling pattern.
+
+### 2. The UAV no longer flew unnecessarily high
+
+After lowering the local scan heights, the UAV stayed closer to the bridge side
+instead of rising too far above the structure.
+
+### 3. FAST-LIO2 remained usable but still drifted during some phases
+
+Mapping behavior improved in some segments, and certain intervals became more
+stable than before. However, drift and misalignment still appeared:
+
+- when the UAV moved into poorly constrained viewing regions
+- near the beginning and end of some side-scan segments
+- after returning toward the deck
+
+This reinforced the conclusion that path quality and viewpoint selection are
+still tightly coupled to map stability.
+
+### 4. The bridge model still needed better alignment with the world frame
+
+Even after several rotations, the bridge was still not perfectly aligned to the
+global axes. This directly affected:
+
+- side-scan path interpretation
+- collision overlap
+- heading correctness
+- debugging difficulty
+
+This was one reason the bridge pose kept being refined during the session.
+
+## Current State After the 2026-04-17 Work
+
+At this stage, the project now has:
+
+- a dedicated bridge-side scan path instead of only a deck-level scan
+- corrected left-side yaw logic
+- a lower side-scan path that can dip below the deck edge
+- world-level bridge orientation refinement
+- a testable 30000-face collision mesh for more realistic lidar interaction
+
+The remaining practical issues are:
+
+- final bridge orientation still requires some manual alignment against the
+  world frame
+- collision geometry and visible geometry still need careful validation
+- FAST-LIO2 drift is improved but not fully solved
+
+## Recommended Next Steps After the 2026-04-17 Work
+
+1. Finalize the bridge pose in the world so the visible bridge and scan frame
+   are consistent.
+2. Compare `fast` and `reconstruction` collision strategies in terms of:
+   - RTF
+   - scan realism
+   - mapping stability
+3. Continue refining the left-side scan route until:
+   - the UAV no longer clips rails or bridge edges
+   - the side scan stays within feature-rich bridge geometry
+4. Re-test Fast-LIO2 after the bridge pose is finalized, because orientation
+   errors can contaminate both path planning and scan interpretation.

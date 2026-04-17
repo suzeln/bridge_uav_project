@@ -9,9 +9,9 @@ echo "Step 1: generate baseline bridge scan waypoints"
 echo
 
 echo "Step 2: preview the first 5 bridge scan waypoints"
-/usr/bin/python3 "$PROJECT_ROOT/scripts/offboard_follow_csv.py" --preview-only --max-waypoints 5
+/usr/bin/python3 "$PROJECT_ROOT/scripts/offboard_follow_csv.py" --preview-only --max-waypoints 10
 echo
 
-echo "Step 3: ready for a live 5-waypoint offboard test"
+echo "Step 3: ready for a live 10-waypoint offboard test"
 echo "Run this when PX4 + MAVROS + Gazebo are already up:"
-echo "/usr/bin/python3 $PROJECT_ROOT/scripts/offboard_follow_csv.py --auto-arm --use-bridge-takeoff --takeoff-z 13.0 --land-on-bridge --landing-x 0.0 --landing-y 0.0 --landing-z 10.5 --max-waypoints 5 --cruise-speed 0.8 --acceptance-radius 1.0"
+echo "/usr/bin/python3 $PROJECT_ROOT/scripts/offboard_follow_csv.py --auto-arm --use-bridge-takeoff --takeoff-z 0.8 --land-on-bridge --landing-x 0.0 --landing-y 0.0 --landing-z 0.0 --max-waypoints 10 --cruise-speed 0.5 --acceptance-radius 0.8"
